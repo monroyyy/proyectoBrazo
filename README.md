@@ -1,5 +1,11 @@
 # 🤖 Brazo Robótico Clasificador de Cubos por Color
 
+[![CI](https://github.com/monroyyy/proyectoBrazo/actions/workflows/ci.yml/badge.svg)](https://github.com/monroyyy/proyectoBrazo/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Hardware](https://img.shields.io/badge/Hardware-ESP32%20%2B%20PCA9685-green)
+[![YouTube Demo](https://img.shields.io/badge/Demo-YouTube%20Shorts-red?logo=youtube)](https://www.youtube.com/shorts/jE9sJzgjoHE)
+
 Proyecto de visión artificial y robótica que permite **detectar cubos de colores sobre un tablero 3×3 y clasificarlos automáticamente en cajas** usando un brazo robótico de 5 grados de libertad (5 GDL) controlado por un **ESP32**.
 
 El movimiento del brazo funciona mediante **cinemática directa con poses pregrabadas en formato JSON**: en lugar de calcular ecuaciones inversas en tiempo real, cada posición del tablero y cada caja de destino tiene su propia secuencia de ángulos grabada paso a paso.
