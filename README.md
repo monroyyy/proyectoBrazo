@@ -117,3 +117,13 @@ python mainApp.py
 2. Coloca un cubo en cualquiera de las 9 casillas de la cuadrícula.
 3. Presiona **📸 CAPTURAR** para detectar color y posición `(fila, columna)`.
 4. Presiona **▶ COMENZAR** (o la tecla `Espacio`) para que el brazo recoja el cubo y lo deposite en su caja correspondiente.
+
+---
+
+## ⚙️ Especificaciones y Consideraciones Técnicas
+
+* **Grados de libertad y control:** Brazo de **5 GDL** controlado por **ESP32 + PCA9685**, alimentado con **5 V / 10 A**, mediante comunicación serial a `115200` baud e interpolación lineal suave a **`50 Hz`**.
+* **Área de trabajo y clasificación:** Tablero en matriz **3×3** (9 posiciones), **7 rangos de color HSV** mapeados a **4 cajas de destino** (`cuboRojo`, `cuboVerde`, `cuboAzul` y `cuboOtros`), con **17 secuencias `.json`** pregrabadas en `movimientos/`.
+* **Velocidad y tiempo de ciclo:** No es un valor fijo; depende directamente del número de pasos grabados en cada rutina y de la duración en segundos asignada a cada pose en el archivo `.json`.
+* **Sensibilidad a la iluminación:** La detección por filtros **HSV** depende de las condiciones de luz del entorno. Con iluminación estable y calibración previa, la detección es consistente; si cambia el entorno o la luz, basta con recalibrar los umbrales usando `calibrar.py`.
+
