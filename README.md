@@ -18,6 +18,33 @@ El movimiento del brazo funciona mediante **cinemática directa con poses pregra
 
 ---
 
+## 🔄 Diagrama de Flujo
+
+```mermaid
+flowchart TD
+    A["Inicio: mainApp.py"] --> B["Conectar ESP32 por Serial (115200 baud)"]
+    B --> C["Enviar brazo a posición Home"]
+    C --> D["Leer cámara en vivo (BGR -> HSV) y dibujar matriz 3x3"]
+    D --> E["Presionar CAPTURAR"]
+    E --> F{"¿Se detectó exactamente 1 cubo?"}
+    F -- "No (0 o varios)" --> G["Mostrar aviso y esperar nueva captura"]
+    G --> D
+    F -- "Sí" --> H["Identificar (color, fila, columna)"]
+    H --> I["Presionar COMENZAR (Espacio)"]
+    I --> J["1. Aproximación: recogerMas.json"]
+    J --> K["2. Tomar cubo: tomar{fila}{col}.json"]
+    K --> L{"3. Clasificar color"}
+    L -- "red" --> M1["cuboRojo.json"]
+    L -- "green" --> M2["cuboVerde.json"]
+    L -- "blue" --> M3["cuboAzul.json"]
+    L -- "yellow / purple / orange / pink" --> M4["cuboOtros.json"]
+    M1 & M2 & M3 & M4 --> N["4. Regresar a Home: regresoHome.json"]
+    N --> O["Ciclo finalizado (esperando nueva captura)"]
+    O --> D
+```
+
+---
+
 ## 📸 Galería del Proyecto
 
 | Brazo tomando un cubo del tablero 3×3 | Depositando el cubo en su caja |
