@@ -50,12 +50,15 @@ El movimiento del brazo funciona mediante **cinemática directa con poses pregra
 
 ```text
 proyectoBrazo/
+├── arm.py              # Módulo compartido: controlador serial RoboticArm (5 GDL) y límites de seguridad
+├── vision.py           # Módulo compartido: rangos HSV unificados, detección de matriz 3x3 y cámara
 ├── mainApp.py          # Aplicación principal: cámara 3x3 + detección HSV + ejecución de rutinas JSON
 ├── controlBrazo.py     # Editor de movimientos: sliders para los 5 servos, grabación y exportación a JSON
 ├── calibrar.py         # Calibrador HSV con sliders para ajustar los rangos de color en vivo
 ├── main.py             # Script alternativo de detección de color con envío por WiFi (UDP al ESP32)
-├── uint8.py            # Función auxiliar con rangos HSV por color
+├── tests/              # Pruebas unitarias (JSONs de movimiento, RoboticArm y visión)
 ├── requirements.txt    # Dependencias de Python
+├── LICENSE             # Licencia MIT
 ├── movimientos/        # Secuencias pregrabadas en JSON ([ángulos_5_servos, duración_seg])
 │   ├── recogerMas.json # Posición inicial de aproximación antes de tomar el cubo
 │   ├── tomar11.json ... tomar33.json  # Rutinas para recoger de cada celda de la matriz 3x3
